@@ -1,13 +1,13 @@
 {
-  "name": "sweety-server",
+  "name": "sweety-backend",
   "version": "1.0.0",
   "description": "Backend API for Sweety - Blood Glucose Tracker",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "migrate": "node db/migrate.js",
-    "seed": "node db/seed.js",
+    "migrate": "node database/migrate.js",
+    "seed": "node database/seed.js",
     "test": "jest --runInBand"
   },
   "dependencies": {
