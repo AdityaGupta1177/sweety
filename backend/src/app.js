@@ -2,6 +2,8 @@ const express = require('express');
 const cors = require('cors');
 const env = require('./config/env');
 const { query } = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
+const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
@@ -21,5 +23,10 @@ app.get('/api/health', async (_req, res) => {
     return res.status(503).json({ status: 'error', database: 'disconnected' });
   }
 });
+
+app.use('/api/auth', authRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 module.exports = app;
