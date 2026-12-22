@@ -3,6 +3,7 @@ const cors = require('cors');
 const env = require('./config/env');
 const { query } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const readingsRoutes = require('./routes/readingsRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -25,6 +26,7 @@ app.get('/api/health', async (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/readings', readingsRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
