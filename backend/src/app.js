@@ -4,6 +4,7 @@ const env = require('./config/env');
 const { query } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const readingsRoutes = require('./routes/readingsRoutes');
+const reportsRoutes = require('./routes/reportsRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -27,6 +28,7 @@ app.get('/api/health', async (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/readings', readingsRoutes);
+app.use('/api/reports', reportsRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

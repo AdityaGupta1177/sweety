@@ -34,8 +34,36 @@ function isFutureDate(dateStr, todayStr = getTodayDateString()) {
   return dateStr > todayStr;
 }
 
+function pad2(num) {
+  return String(num).padStart(2, '0');
+}
+
+function getReportRanges(selectedDate) {
+  const [year, month] = selectedDate.split('-').map(Number);
+
+  const prevYear = month === 1 ? year - 1 : year;
+  const prevMonth = month === 1 ? 12 : month - 1;
+  const prevLastDay = new Date(Date.UTC(prevYear, prevMonth, 0)).getUTCDate();
+
+  return {
+    daily: {
+      startDate: selectedDate,
+      endDate: selectedDate,
+    },
+    monthToDate: {
+      startDate: `${year}-${pad2(month)}-01`,
+      endDate: selectedDate,
+    },
+    monthly: {
+      startDate: `${prevYear}-${pad2(prevMonth)}-01`,
+      endDate: `${prevYear}-${pad2(prevMonth)}-${pad2(prevLastDay)}`,
+    },
+  };
+}
+
 module.exports = {
   isValidDateString,
   getTodayDateString,
   isFutureDate,
+  getReportRanges,
 };
