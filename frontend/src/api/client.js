@@ -25,3 +25,4 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
 
   return data;
 }
+

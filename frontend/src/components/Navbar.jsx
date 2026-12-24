@@ -13,14 +13,13 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <NavLink to="/" className="brand">
+        <NavLink to="/dashboard" className="brand">
           Sweety
         </NavLink>
 
         <nav className="nav-links" aria-label="Main navigation">
           <NavLink
-            to="/"
-            end
+            to="/dashboard"
             className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
           >
             Dashboard
@@ -43,3 +42,4 @@ export default function Navbar() {
     </header>
   );
 }
+
