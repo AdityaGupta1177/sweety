@@ -21,9 +21,19 @@ function formatReading(row) {
 
 async function listReadings(req, res, next) {
   try {
-    const { date, from, to } = req.query;
+    const { date, from, to, page: rawPage, limit: rawLimit } = req.query;
     const conditions = ['user_id = $1'];
     const params = [req.user.id];
+
+    const page = rawPage !== undefined ? Number(rawPage) : 1;
+    const limit = rawLimit !== undefined ? Number(rawLimit) : 20;
+
+    if (!Number.isInteger(page) || page < 1) {
+      return res.status(400).json({ error: 'Invalid page query parameter (must be a positive integer).' });
+    }
+    if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+      return res.status(400).json({ error: 'Invalid limit query parameter (must be between 1 and 100).' });
+    }
 
     if (date !== undefined) {
       if (!isValidDateString(date)) {
@@ -48,16 +58,33 @@ async function listReadings(req, res, next) {
       }
     }
 
+    const whereClause = conditions.join(' AND ');
+    const countResult = await query(
+      `SELECT COUNT(*)::int AS total FROM readings WHERE ${whereClause}`,
+      params
+    );
+    const total = Number(countResult.rows[0].total) || 0;
+    const totalPages = total === 0 ? 0 : Math.ceil(total / limit);
+    const offset = (page - 1) * limit;
+
+    const listParams = [...params, limit, offset];
     const result = await query(
       `SELECT id, user_id, reading_date, slot, value, created_at, updated_at
        FROM readings
-       WHERE ${conditions.join(' AND ')}
-       ORDER BY reading_date DESC, ${SLOT_ORDER_SQL}`,
-      params
+       WHERE ${whereClause}
+       ORDER BY reading_date DESC, ${SLOT_ORDER_SQL}
+       LIMIT $${listParams.length - 1} OFFSET $${listParams.length}`,
+      listParams
     );
 
     return res.status(200).json({
       readings: result.rows.map(formatReading),
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages,
+      },
     });
   } catch (err) {
     return next(err);

@@ -560,3 +560,11 @@ a:hover {
   font-weight: 500;
   color: var(--muted);
 }
+
+.pagination {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}

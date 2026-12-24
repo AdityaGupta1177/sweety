@@ -152,7 +152,7 @@ The Jest + Supertest suite covers:
 | `POST` | `/api/auth/register` | No | Register user & return JWT |
 | `POST` | `/api/auth/login` | No | Log in & return JWT |
 | `GET` | `/api/auth/me` | Yes | Current authenticated user |
-| `GET` | `/api/readings` | Yes | List readings (optional `?date=`, `?from=&to=`) |
+| `GET` | `/api/readings` | Yes | List readings (optional `?date=`, `?from=&to=`, `?page=1&limit=20`) |
 | `GET` | `/api/readings/:id` | Yes | Get single reading (owner only) |
 | `POST` | `/api/readings` | Yes | Create reading |
 | `PUT` | `/api/readings/:id` | Yes | Update reading (owner only) |
@@ -166,6 +166,7 @@ The Jest + Supertest suite covers:
 - **Ownership isolation:** Every `/api/readings/:id` query filters by `WHERE id = $1 AND user_id = $2` and returns `404` when not found, preventing cross-user access or ID probing.
 - **Reports math:** Previous calendar month is computed using pure `(year, month)` integer arithmetic so January wraps cleanly to December of the previous year. Averages are rounded to 1 decimal using PostgreSQL `ROUND(AVG(value)::numeric, 1)`.
 - **What I'd improve with more time:**
-  - Add pagination, interactive charts (Recharts), Docker Compose setup, and frontend React Testing Library tests.
+  - Add Redis caching for report results (invalidated on reading changes) and a BullMQ daily reminder job for users with fewer than 4 readings.
+  - Add a doctor role allowing assigned doctors to view their patients' reports.
   - Add rate limiting, Helmet security headers, and refresh tokens stored in `httpOnly` cookies.
   - Support CSV export of monthly reports and optional notes/meal tags per reading.

@@ -139,4 +139,38 @@ describe('Readings API CRUD & ownership isolation', () => {
     expect(deleted.status).toBe(200);
     expect(deleted.body.deletedId).toBe(id);
   });
+
+  test('supports pagination with page and limit query params', async () => {
+    const dates = ['2026-10-10', '2026-10-11', '2026-10-12'];
+    for (const date of dates) {
+      await request(app)
+        .post('/api/readings')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({ reading_date: date, slot: 'Morning (fasting)', value: 100 });
+    }
+
+    const page1 = await request(app)
+      .get('/api/readings?page=1&limit=2')
+      .set('Authorization', `Bearer ${tokenA}`);
+    expect(page1.status).toBe(200);
+    expect(page1.body.readings).toHaveLength(2);
+    expect(page1.body.pagination).toEqual({
+      page: 1,
+      limit: 2,
+      total: 3,
+      totalPages: 2,
+    });
+
+    const page2 = await request(app)
+      .get('/api/readings?page=2&limit=2')
+      .set('Authorization', `Bearer ${tokenA}`);
+    expect(page2.status).toBe(200);
+    expect(page2.body.readings).toHaveLength(1);
+    expect(page2.body.pagination.page).toBe(2);
+
+    const invalidPage = await request(app)
+      .get('/api/readings?page=0&limit=20')
+      .set('Authorization', `Bearer ${tokenA}`);
+    expect(invalidPage.status).toBe(400);
+  });
 });
