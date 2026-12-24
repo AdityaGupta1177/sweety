@@ -43,7 +43,4 @@ function errorHandler(err, _req, res, _next) {
   });
 }
 
-module.exports = {
-  notFoundHandler,
-  errorHandler,
-};
+module.exports = {notFoundHandler,errorHandler,};

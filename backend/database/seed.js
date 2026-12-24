@@ -17,7 +17,7 @@ function buildSampleReadings(todayStr) {
   const [year, month, day] = todayStr.split('-').map(Number);
   const readings = [];
 
-  // Today: 3 readings (leaves After dinner open to test adding a 4th)
+  // Today: 3 readings
   readings.push(
     { date: todayStr, slot: 'Morning (fasting)', value: 96 },
     { date: todayStr, slot: 'After breakfast', value: 138 },
@@ -45,7 +45,7 @@ function buildSampleReadings(todayStr) {
     }
   }
 
-  // Previous calendar month samples (populates Monthly report)
+  // Previous calendar month samples 
   const prevYear = month === 1 ? year - 1 : year;
   const prevMonth = month === 1 ? 12 : month - 1;
   const prevMonthPrefix = `${prevYear}-${pad2(prevMonth)}`;
