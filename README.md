@@ -170,3 +170,4 @@ The Jest + Supertest suite covers:
   - Add a doctor role allowing assigned doctors to view their patients' reports.
   - Add rate limiting, Helmet security headers, and refresh tokens stored in `httpOnly` cookies.
   - Support CSV export of monthly reports and optional notes/meal tags per reading.
+  - Add a monthly line chart (e.g., Recharts) to visualize reading trends and spot spikes or drops over time.
